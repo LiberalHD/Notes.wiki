@@ -62,9 +62,11 @@
 -Archive: 是否将构建结果归档到指定目录
 -ArchiveDirectory: 归档目录，默认为ProjectPath\ArchivedBuilds
 -CreateAppBundle: 当目标平台是Mac时，指定这个参数可以归档成一个 .app 文件而不是一堆散文件
-Deploy相关参数
+
+## Deploy相关参数
 -Deploy: 部署
 -DeployFolder: 部署路径
+
 ## Run相关参数
 -Run: 构建完成后运行游戏
 -CookOnTheFly: 使用服务器上的cook过的资源
