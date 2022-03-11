@@ -3,7 +3,7 @@
 
 **整体打包过程如下: Build -> Cook-> Stage -> Package -> Archive**
 
-## 基本参数、
+## 基本参数
 -project=%PROJECT_DIR%Stars.uproject：项目文件路径  
 -TargetPlatform(-Platform): 目标平台，定义在枚举 UnrealTargetPlatform 中，包含 Win32/Win64/Mac/XboxOne/PS4/IOS/Android/HTML5/Linux/AllDesktop/TVOS/Switch  
 -ServerTargetPlatform(-ServerPlatform): Dedicated Server 目标平台，定义同上  
@@ -81,3 +81,26 @@
 -AdditionalServerMapParams=?param=value:服务器地图的额外参数  
 -NumClients=n: 客户端数量  
 -AddCmdline=/-ServerCommandline=/-ClientCommandline=xx: 额外的进程参数  
+
+# UnrealPak命令行参数
+UnrealPak <PakFilename> -Test  
+UnrealPak <PakFilename> -List  
+UnrealPak <PakFilename> -Extract <ExtractDir>  
+UnrealPak <PakFilename> -Create=<ResponseFile> [Options]  
+UnrealPak <PakFilename> -Dest=<MountPoint>  
+UnrealPak GenerateKeys=<KeyFilename>  
+UnrealPak GeneratePrimeTable=<KeyFilename> [-TableMax=<N>]  
+UnrealPak <PakFilename1> <PakFilename2> -diff  
+UnrealPak -TestEncryption  
+
+## 基本参数
+-blocksize=<BlockSize>  
+-bitwindow=<BitWindow>  
+-compress  
+-encrypt  
+-order=<OrderingFile>  
+-diff (requires 2 filenames first)  
+-enginedir (specify engine dir for when using ini encryption configs)  
+-projectdir (specify project dir for when using ini encryption configs)  
+-encryptionini (specify ini base name to gather encryption settings from)  
+-encryptindex (encrypt the pak file index, making it unusable in unrealpak without supplying the key)  
