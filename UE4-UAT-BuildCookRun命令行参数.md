@@ -6,43 +6,43 @@
 ## 基本参数
 -TargetPlatform(-Platform): 目标平台，定义在枚举 UnrealTargetPlatform 中，包含 Win32/Win64/Mac/XboxOne/PS4/IOS/Android/HTML5/Linux/AllDesktop/TVOS/Switch  
 -ServerTargetPlatform(-ServerPlatform): Dedicated Server 目标平台，定义同上  
--CrashReporter: 编译CrashReporter
--Clean: 重新完整构建
--SignedPak: 使用加密的pak文件
--SignPak=C:\Encryption.keys 或者 -signpak=0x…..: 指定加密pak文件密钥内容或者密钥文件路径，密钥内容以 0x 开头，同时 -SignedPak 参数也生效
--RunAssetNativization: 将蓝图资产转成代码
--Pak: 是否将资源文件打包到pak中，但是并不是说不指定这个命令行就不用pak，有些平台只能用pak(比如Android打包成apk)，不管有没有这个参数，具体见各个平台对Engine\Source\Programs\AutomationTool\AutomationUtils\Platform.cs类中RequiresPak函数的重载
--SkipPak: 使用上一次的pak文件，包含-Pak
+-CrashReporter: 编译CrashReporter  
+-Clean: 重新完整构建  
+-SignedPak: 使用加密的pak文件  
+-SignPak=C:\Encryption.keys 或者 -signpak=0x…..: 指定加密pak文件密钥内容或者密钥文件路径，密钥内容以 0x 开头，同时 -SignedPak 参数也生效  
+-RunAssetNativization: 将蓝图资产转成代码  
+-Pak: 是否将资源文件打包到pak中，但是并不是说不指定这个命令行就不用pak，有些平台只能用pak(比如Android打包成apk)，不管有没有这个参数，具体见各个平台对Engine\Source\Programs\AutomationTool\AutomationUtils\Platform.cs类中RequiresPak函数的重载  
+-SkipPak: 使用上一次的pak文件，包含-Pak  
 -UTF8Output: log，控制台窗口等输出使用UTF8编码
 
 ## Build相关参数
--Build: 执行编译过程
--SkipBuildClient: 不编译客户端
--SkipBuildEditor: 不编译编辑器
--NoXGE: 不使用并行编译
--ForceDebugInfo: 在非Debug版本中加入调试信息
+-Build: 执行编译过程  
+-SkipBuildClient: 不编译客户端  
+-SkipBuildEditor: 不编译编辑器  
+-NoXGE: 不使用并行编译  
+-ForceDebugInfo: 在非Debug版本中加入调试信息  
 
 ## Cook相关参数
--Cook: 使用Cooked资源
--SkipCook: 跳过cook阶段，使用上一次Cook好的资源，同时包含了 -Cook 参数
--IgnoreCookErrors: 忽略cook过程中的错误
--CookFlavor=Multi/ATC/DXT/ETC1/ETC2/PVRTC/ASTC: 指定Android Cook格式
--CookPartialGC: cook阶段磁盘空间不够不要清理所有资源
--CookInEditor: 使用editor进行cook而不是UAT
--CookOutputDir=C:\cooked: 指定cook结果保存目录，默认在Project/Saved/Cooked(使用UAT cook)和Project/Saved/EditorCooked(使用editor cook)
--AdditionalCookerOptions=xxx: 额外的传给cooker进程的命令行
--Compressed: 压缩
--EncryptIniFiles: 加密ini文件，只在指定了加密密钥和使用pak文件时候有效
--EncryptEverything: 加密所有的文件，只在指定了加密密钥和使用pak文件时候有效
--EncryptPakIndex: 加密pak索引，只在指定了加密密钥和使用pak文件时候有效
--UnversionedCookedContent: 不包含版本号
--IterativeCooking(-Iterate): 增量cook
--CookAll: cook content目录下的所有文件
--CookMapsOnly: 只cook关卡和关卡引用到的资源，只会在同时指定了-CookAll时生效
--MapsToCook=map1+map2+map3: 指定要cook的关卡，多个之间用+号连接
--SkipCookingEditorContent: 不cook引擎编辑器使用到的资源
--NumCookersToSpawn=n: 指定cooker进程的数量
--FastCook: 开启FastCook，如果项目支持的话
+-Cook: 使用Cooked资源  
+-SkipCook: 跳过cook阶段，使用上一次Cook好的资源，同时包含了 -Cook 参数  
+-IgnoreCookErrors: 忽略cook过程中的错误  
+-CookFlavor=Multi/ATC/DXT/ETC1/ETC2/PVRTC/ASTC: 指定Android Cook格式  
+-CookPartialGC: cook阶段磁盘空间不够不要清理所有资源  
+-CookInEditor: 使用editor进行cook而不是UAT  
+-CookOutputDir=C:\cooked: 指定cook结果保存目录，默认在Project/Saved/Cooked(使用UAT cook)和Project/Saved/EditorCooked(使用editor cook)  
+-AdditionalCookerOptions=xxx: 额外的传给cooker进程的命令行  
+-Compressed: 压缩  
+-EncryptIniFiles: 加密ini文件，只在指定了加密密钥和使用pak文件时候有效  
+-EncryptEverything: 加密所有的文件，只在指定了加密密钥和使用pak文件时候有效  
+-EncryptPakIndex: 加密pak索引，只在指定了加密密钥和使用pak文件时候有效  
+-UnversionedCookedContent: 不包含版本号  
+-IterativeCooking(-Iterate): 增量cook  
+-CookAll: cook content目录下的所有文件  
+-CookMapsOnly: 只cook关卡和关卡引用到的资源，只会在同时指定了-CookAll时生效  
+-MapsToCook=map1+map2+map3: 指定要cook的关卡，多个之间用+号连接  
+-SkipCookingEditorContent: 不cook引擎编辑器使用到的资源  
+-NumCookersToSpawn=n: 指定cooker进程的数量  
+-FastCook: 开启FastCook，如果项目支持的话  
 
 ## Stage相关参数
 -Stage: 保存构建过程中的中间结果
