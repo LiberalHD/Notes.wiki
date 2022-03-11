@@ -3,10 +3,9 @@
 
 **整体打包过程如下: Build -> Cook-> Stage -> Package -> Archive**
 
+## 基本参数
 -TargetPlatform(-Platform): 目标平台，定义在枚举 UnrealTargetPlatform 中，包含 Win32/Win64/Mac/XboxOne/PS4/IOS/Android/HTML5/Linux/AllDesktop/TVOS/Switch  
 -ServerTargetPlatform(-ServerPlatform): Dedicated Server 目标平台，定义同上  
-
-## 基本参数
 -CrashReporter: 编译CrashReporter
 -Clean: 重新完整构建
 -SignedPak: 使用加密的pak文件
