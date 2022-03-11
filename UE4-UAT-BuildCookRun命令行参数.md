@@ -1,12 +1,12 @@
 # BuildCookRun命令行参数
 常用参数如下，详细参数见源文件 Engine\Source\Programs\AutomationTool\AutomationUtils\ProjectParams.cs，注意有些参数不能同时指定，具体见 ValidateAndLog 函数里的参数检查规则。Engine\Source\Programs\AutomationTool\AutomationUtils\Automation.cs有一些全局参数定义
 
-整体打包过程如下: Build -> Cook-> Stage -> Package -> Archive
+**整体打包过程如下: Build -> Cook-> Stage -> Package -> Archive**
 
 -TargetPlatform(-Platform): 目标平台，定义在枚举 UnrealTargetPlatform 中，包含 Win32/Win64/Mac/XboxOne/PS4/IOS/Android/HTML5/Linux/AllDesktop/TVOS/Switch  
 -ServerTargetPlatform(-ServerPlatform): Dedicated Server 目标平台，定义同上  
 
-基本参数
+## 基本参数
 -CrashReporter: 编译CrashReporter
 -Clean: 重新完整构建
 -SignedPak: 使用加密的pak文件
@@ -15,13 +15,15 @@
 -Pak: 是否将资源文件打包到pak中，但是并不是说不指定这个命令行就不用pak，有些平台只能用pak(比如Android打包成apk)，不管有没有这个参数，具体见各个平台对Engine\Source\Programs\AutomationTool\AutomationUtils\Platform.cs类中RequiresPak函数的重载
 -SkipPak: 使用上一次的pak文件，包含-Pak
 -UTF8Output: log，控制台窗口等输出使用UTF8编码
-Build相关参数
+
+## Build相关参数
 -Build: 执行编译过程
 -SkipBuildClient: 不编译客户端
 -SkipBuildEditor: 不编译编辑器
 -NoXGE: 不使用并行编译
 -ForceDebugInfo: 在非Debug版本中加入调试信息
-Cook相关参数
+
+## Cook相关参数
 -Cook: 使用Cooked资源
 -SkipCook: 跳过cook阶段，使用上一次Cook好的资源，同时包含了 -Cook 参数
 -IgnoreCookErrors: 忽略cook过程中的错误
@@ -42,14 +44,28 @@ Cook相关参数
 -SkipCookingEditorContent: 不cook引擎编辑器使用到的资源
 -NumCookersToSpawn=n: 指定cooker进程的数量
 -FastCook: 开启FastCook，如果项目支持的话
-Stage相关参数
+
+## Stage相关参数
 -Stage: 保存构建过程中的中间结果
 -SkipStage: 不保存构造过程中的中间结果，使用上一次的结果，这个命令行同时包含了 -Stage
 -StagingDirectory=C:\xxxx: 构建过程中中间结果保存目录，默认在ProjectPath\Saved\StagedBuilds
 -NoDebugInfo: 不拷贝调试信息文件到Stage目录，也就是最终打出来的包中不包含调试信息
 -NoCleanStage: 新构建不会清理之前StagingDirectory中的文件, 如果指定了-clean则一定会清理掉
 -StageCommandline=xxxx: 放在UE4CommandLine.txt中的一系列命令行，打出来的包在运行时会从这个文件中读取命令行并执行
-Run相关参数
+
+## Package相关参数
+-Package: 执行打包，Andorid->apk, iOS->ipa
+-Distribution: 打的包是发布版本，在Android和iOS上会禁掉Debugable属性
+-Prereqs: 将依赖打包到一起
+
+## Archive相关参数
+-Archive: 是否将构建结果归档到指定目录
+-ArchiveDirectory: 归档目录，默认为ProjectPath\ArchivedBuilds
+-CreateAppBundle: 当目标平台是Mac时，指定这个参数可以归档成一个 .app 文件而不是一堆散文件
+Deploy相关参数
+-Deploy: 部署
+-DeployFolder: 部署路径
+## Run相关参数
 -Run: 构建完成后运行游戏
 -CookOnTheFly: 使用服务器上的cook过的资源
 -CookOnTheFlyStreaming: 同上，但是不缓存资源到本地
@@ -62,14 +78,3 @@ Run相关参数
 -AdditionalServerMapParams=?param=value:服务器地图的额外参数
 -NumClients=n: 客户端数量
 -AddCmdline=/-ServerCommandline=/-ClientCommandline=xx: 额外的进程参数
-Package相关参数
--Package: 执行打包，Andorid->apk, iOS->ipa
--Distribution: 打的包是发布版本，在Android和iOS上会禁掉Debugable属性
--Prereqs: 将依赖打包到一起
-Archive相关参数
--Archive: 是否将构建结果归档到指定目录
--ArchiveDirectory: 归档目录，默认为ProjectPath\ArchivedBuilds
--CreateAppBundle: 当目标平台是Mac时，指定这个参数可以归档成一个 .app 文件而不是一堆散文件
-Deploy相关参数
--Deploy: 部署
--DeployFolder: 部署路径
