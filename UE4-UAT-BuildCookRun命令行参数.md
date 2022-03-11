@@ -45,37 +45,37 @@
 -FastCook: 开启FastCook，如果项目支持的话  
 
 ## Stage相关参数
--Stage: 保存构建过程中的中间结果
--SkipStage: 不保存构造过程中的中间结果，使用上一次的结果，这个命令行同时包含了 -Stage
--StagingDirectory=C:\xxxx: 构建过程中中间结果保存目录，默认在ProjectPath\Saved\StagedBuilds
--NoDebugInfo: 不拷贝调试信息文件到Stage目录，也就是最终打出来的包中不包含调试信息
--NoCleanStage: 新构建不会清理之前StagingDirectory中的文件, 如果指定了-clean则一定会清理掉
--StageCommandline=xxxx: 放在UE4CommandLine.txt中的一系列命令行，打出来的包在运行时会从这个文件中读取命令行并执行
+-Stage: 保存构建过程中的中间结果  
+-SkipStage: 不保存构造过程中的中间结果，使用上一次的结果，这个命令行同时包含了 -Stage  
+-StagingDirectory=C:\xxxx: 构建过程中中间结果保存目录，默认在ProjectPath\Saved\StagedBuilds  
+-NoDebugInfo: 不拷贝调试信息文件到Stage目录，也就是最终打出来的包中不包含调试信息  
+-NoCleanStage: 新构建不会清理之前StagingDirectory中的文件, 如果指定了-clean则一定会清理掉  
+-StageCommandline=xxxx: 放在UE4CommandLine.txt中的一系列命令行，打出来的包在运行时会从这个文件中读取命令行并执行  
 
 ## Package相关参数
--Package: 执行打包，Andorid->apk, iOS->ipa
--Distribution: 打的包是发布版本，在Android和iOS上会禁掉Debugable属性
--Prereqs: 将依赖打包到一起
+-Package: 执行打包，Andorid->apk, iOS->ipa  
+-Distribution: 打的包是发布版本，在Android和iOS上会禁掉Debugable属性  
+-Prereqs: 将依赖打包到一起  
 
 ## Archive相关参数
--Archive: 是否将构建结果归档到指定目录
--ArchiveDirectory: 归档目录，默认为ProjectPath\ArchivedBuilds
--CreateAppBundle: 当目标平台是Mac时，指定这个参数可以归档成一个 .app 文件而不是一堆散文件
+-Archive: 是否将构建结果归档到指定目录  
+-ArchiveDirectory: 归档目录，默认为ProjectPath\ArchivedBuilds  
+-CreateAppBundle: 当目标平台是Mac时，指定这个参数可以归档成一个 .app 文件而不是一堆散文件  
 
 ## Deploy相关参数
--Deploy: 部署
--DeployFolder: 部署路径
+-Deploy: 部署  
+-DeployFolder: 部署路径  
 
 ## Run相关参数
--Run: 构建完成后运行游戏
--CookOnTheFly: 使用服务器上的cook过的资源
--CookOnTheFlyStreaming: 同上，但是不缓存资源到本地
--FileServer: 使用UnrealFileServer上的cook过的资源数据
--DedicatedServer(-Server): 构建完成后运行ds服务器
--Client: 使用TargetType.Client对应的配置运行游戏
--NoClient: 只运行服务器
--LogWindow: 创建日志窗口
--Map=xxx: 指定游戏运行的关卡
--AdditionalServerMapParams=?param=value:服务器地图的额外参数
--NumClients=n: 客户端数量
--AddCmdline=/-ServerCommandline=/-ClientCommandline=xx: 额外的进程参数
+-Run: 构建完成后运行游戏  
+-CookOnTheFly: 使用服务器上的cook过的资源  
+-CookOnTheFlyStreaming: 同上，但是不缓存资源到本地  
+-FileServer: 使用UnrealFileServer上的cook过的资源数据  
+-DedicatedServer(-Server): 构建完成后运行ds服务器  
+-Client: 使用TargetType.Client对应的配置运行游戏  
+-NoClient: 只运行服务器  
+-LogWindow: 创建日志窗口  
+-Map=xxx: 指定游戏运行的关卡  
+-AdditionalServerMapParams=?param=value:服务器地图的额外参数  
+-NumClients=n: 客户端数量  
+-AddCmdline=/-ServerCommandline=/-ClientCommandline=xx: 额外的进程参数  
